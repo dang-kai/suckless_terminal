@@ -3,3 +3,6 @@ st
 config.h
 .ccls-cache/
 patch/
+*.zst
+pkg/
+src/
