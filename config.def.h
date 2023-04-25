@@ -108,9 +108,8 @@ static const char *colorname[] = {
     "#555753", "#EF2929", "#8AE234", "#FCE94F", "#729FCF", "#AD7FA8", "#34E2E2", "#EEEEEC", [255] = 0,
 
     /* more colors can be added after 255 to use with DefaultXX */
-    "#CCCCCC", "#555555", //
-    "#D8D8D8",            /* default foreground colour */
-    "#222222",            /* default background colour */
+    "#CCCCCC", "#555555", "#D8D8D8", /* default foreground colour */
+    "#222222",                       /* default background colour */
 };
 
 /*
@@ -162,27 +161,24 @@ static uint forcemousemod = ShiftMask;
  * Internal mouse shortcuts.
  * Beware that overloading Button1 will disable the selection.
  */
-const unsigned int mousescrollincrement = 3;
-
-// clang-format off
-static MouseShortcut mshortcuts[] = {
-  /* mask         button     function                     argument  release */
-    {XK_ANY_MOD, Button4,   kscrollup, {.i = mousescrollincrement}, 0, /* !alt */ -1},
+const unsigned int   mousescrollincrement = 3;
+static MouseShortcut mshortcuts[]         = {
+  /* mask                 button   function        argument       release */
+    {XK_ANY_MOD, Button4, kscrollup, {.i = mousescrollincrement}, 0, /* !alt */ -1},
     {XK_ANY_MOD, Button5, kscrolldown, {.i = mousescrollincrement}, 0, /* !alt */ -1},
-    {XK_ANY_MOD, Button2,    selpaste,                {.i = 0}, 1},
-    { ShiftMask, Button4,     ttysend,          {.s = "\033[5;2~"}},
-    {XK_ANY_MOD, Button4,     ttysend,               {.s = "\031"}},
-    { ShiftMask, Button5,     ttysend,          {.s = "\033[6;2~"}},
-    {XK_ANY_MOD, Button5,     ttysend,               {.s = "\005"}},
+    {XK_ANY_MOD, Button2, selpaste, {.i = 0}, 1},
+    {ShiftMask, Button4, ttysend, {.s = "\033[5;2~"}},
+    {XK_ANY_MOD, Button4, ttysend, {.s = "\031"}},
+    {ShiftMask, Button5, ttysend, {.s = "\033[6;2~"}},
+    {XK_ANY_MOD, Button5, ttysend, {.s = "\005"}},
 };
-// clang-format on
 
 /* Internal keyboard shortcuts. */
 #define MODKEY  Mod1Mask
 #define TERMMOD (ControlMask | ShiftMask)
 
 static Shortcut shortcuts[] = {
-  /* mask               keysym       function   argument */
+  /* mask                 keysym          function        argument */
     { XK_ANY_MOD,     XK_Break,     sendbreak,  {.i = 0}},
     {ControlMask,     XK_Print, toggleprinter,  {.i = 0}},
     {  ShiftMask,     XK_Print,   printscreen,  {.i = 0}},
