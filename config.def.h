@@ -5,13 +5,14 @@
  *
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-static char *font = "InconsolataGo Nerd Font:size=12:antialias=true:autohint=true";
+static char *font = "Inconsolata:size=12:antialias=true:autohint=true";
 /* Spare fonts */
 static char *font2[] = { 
     "Adobe Song Std L:size=12:antialias=true:autohint=true", 
-    "Ubuntu Mono:size=11:antialias=true:autohint=true", };
+    //"Ubuntu Mono:size=11:antialias=true:autohint=true"
+};
 
-static int borderpx = 2;
+static int borderpx = 0;
 
 /*
  * What program is execed by st depends of these precedence rules:
