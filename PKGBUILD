@@ -1,6 +1,6 @@
 # Maintainer: Kai Dang
 pkgname=st-dk
-pkgver=0.9.1
+pkgver=0.9.2
 pkgrel=1
 pkgdesc='st is a simple terminal implementation for X.'
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
