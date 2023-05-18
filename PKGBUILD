@@ -1,7 +1,7 @@
 # Maintainer: Kai Dang
 pkgname=st-dk
 pkgver=0.9.2
-pkgrel=1
+pkgrel=2
 pkgdesc='st is a simple terminal implementation for X.'
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
 url='http://https://st.suckless.org/'
@@ -14,6 +14,7 @@ conflicts=('st')
 
 build()
 {
+    make clean
     make X11INC=/usr/include/X11 X11LIB=/usr/lib/X11
 }
 
